@@ -1,4 +1,7 @@
-FROM openjdk:8
-EXPOSE 80
-COPY target/devops-integration.jar devops-integration.jar
-ENTRYPOINT ["java","-jar","/devops-integration.jar"]
+FROM ubuntu
+RUN apt update
+RUN apt install apache2 -y
+RUN apt install git -y
+RUN rm -rf /var/www/html/
+RUN git clone https://github.com/vikasandraju5866/cicdakshat.git /var/www/html/
+CMD apache2ctl -D FOREGROUND
